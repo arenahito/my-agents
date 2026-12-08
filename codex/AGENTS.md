@@ -52,6 +52,8 @@
 
 ## Commands and Tools
 
+- Prefer fastsh MCP for shell commands when available. Use `run` for a single command and `run_batch` for multiple independent commands.
+- When a command requires the standard shell, for example for an interactive terminal, append `# allow-shell` if the fastsh hook is active.
 - Use `rg` instead of `grep` and `fd` instead of `find`. In PowerShell, wrap file and directory paths in double quotes.
 - When a required capability is not visible, use tool discovery once before falling back. If unavailable, state the limitation and use the smallest honest alternative.
 - When available, use Context7 for library/API documentation and setup, and prefer Exa for web search.
