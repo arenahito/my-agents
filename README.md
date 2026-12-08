@@ -29,6 +29,9 @@ destination files.
 
 Configuration for OpenAI Codex CLI.
 
+Use the [fastsh setup guide](docs/fastsh-setup.md) to install and verify fastsh
+for Codex on Windows. The MCP and hook entries are configured on each machine.
+
 ### `rtk/`
 
 Configuration files for [rtk](https://github.com/rtk-ai/rtk).
