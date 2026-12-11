@@ -1,6 +1,6 @@
 ---
 name: coding-guidelines
-description: Apply repository conventions and focused implementation guidelines during coding, refactoring, and code review. Use to avoid speculative defensive logic, duplicate input validation, temporary tests in version control, and work-log narration in deliverables.
+description: Apply repository conventions and focused implementation guidelines during coding, refactoring, and code review. Use to avoid overengineering, speculative defensive logic, duplicate input validation, temporary tests in version control, and work-log narration in deliverables.
 ---
 
 # Coding Guidelines
@@ -10,6 +10,15 @@ description: Apply repository conventions and focused implementation guidelines 
 Unless explicitly instructed otherwise, follow repository rules and existing
 code conventions. Where rules are silent, match the affected code and nearby
 implementations. Do not introduce a different style based on personal preference.
+
+## Keep Solutions Simple
+
+- Design for current requirements. Avoid building features for hypothetical
+  future needs.
+- Introduce abstractions, indirection, configuration options, or extension
+  points only when they solve a concrete problem.
+- Allow limited duplication when a shared abstraction would be premature.
+- Avoid unrelated refactoring and unnecessary dependencies.
 
 ## Avoid Speculative Handling
 

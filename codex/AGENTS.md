@@ -97,6 +97,7 @@
 
 ## Implementation and Verification
 
+- Prefer the simplest maintainable solution that meets current requirements.
 - Verify the affected behavior and complete required checks. Distinguish
   static inspection from runtime verification and report material gaps.
   After checks pass, broaden or repeat them only for new changes, failures,
