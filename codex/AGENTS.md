@@ -86,7 +86,7 @@
 
 ### Command execution
 
-- Prefer fastsh MCP for shell commands when available. Use `run` for a single command and `run_batch` for multiple independent commands.
+- On Windows only, prefer fastsh MCP for shell commands when available. Use `run` for a single command and `run_batch` for multiple independent commands.
 - When a command requires Codex approval or a standard-shell capability such as an interactive terminal, use the standard shell on the first attempt. If the fastsh hook is active, append `# allow-shell` to that command.
 - In PowerShell, wrap file and directory paths in double quotes.
 
