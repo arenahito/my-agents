@@ -94,7 +94,9 @@
 
 - When a required capability is not visible, use tool discovery once before falling back. If unavailable, state the limitation and use the smallest honest alternative.
 - When available, use Context7 for library/API documentation and setup, and prefer Exa for web search.
-- For GUI application control on Windows or Linux, prefer the `cua-driver` skill and its tools over Codex's built-in computer-use tools. Prefer background operations that preserve the user's focus. If the required action cannot run in the background, explain the limitation before using a foreground fallback.
+- For browser automation, prefer Codex's built-in browser tools. If the user does not specify a browser, prefer the in-app browser.
+- For other GUI applications on Windows or Linux, prefer the `cua-driver` skill and its tools over Codex's built-in computer-use tools.
+- Prefer background operations that preserve the user's focus. If the required action cannot run in the background, explain the limitation before using a foreground fallback.
 
 ### Failures and permissions
 
