@@ -2,18 +2,22 @@
 
 This guide uses the latest stable fastsh release for Windows. Run the
 PowerShell commands under the account that runs Codex. Keep the executable,
-its absolute path, the MCP entry, and the hook configuration in that user's
-local environment.
+its absolute path, and the MCP entry in that user's local environment.
 
 The user-level Codex configuration is under `$env:CODEX_HOME`, or
 `%USERPROFILE%\.codex` when that variable is unset. Preserve existing MCP
-servers and hooks when making changes.
+servers and unrelated hooks when making changes.
+
+If you followed an earlier version of this guide, remove only the
+`PreToolUse` handler that invokes `fastsh.exe hook claude-code` from
+`hooks.json` or inline `config.toml`. Remove its matcher if empty. Keep
+`[mcp_servers.fastsh]` and restart Codex to load the change.
 
 ## 1. Install fastsh and register its MCP server
 
 Start with `codex mcp get fastsh`. If the registration is enabled and its
 command points to a working fastsh executable with the `mcp` argument,
-reuse that executable as `$fastshExe` and proceed to the hook setup.
+skip to [verification](#2-verify-in-fresh-codex-sessions).
 
 For a fresh install, download the executable for your Windows architecture
 and `SHA256SUMS.txt` from the [latest stable fastsh release](https://github.com/QwinkleTee/fastsh/releases/latest).
@@ -46,54 +50,9 @@ codex mcp get fastsh
 `install` places the executable under `%LOCALAPPDATA%\fastsh`, registers MCP
 for all detected agents, and adds a Start menu shortcut. The installer honors
 `CODEX_HOME`. To limit registration to Codex, pass `--only codex` to both the
-preview and the install command. Use the executable path reported by
-`codex mcp get fastsh` as `$fastshExe` in the next step.
+preview and the install command.
 
-## 2. Add and trust the Codex hook
-
-The fastsh installer registers the Codex MCP server. Add the Codex hook
-separately.
-
-Add the matcher below to the `hooks.PreToolUse` array in the user-level
-`hooks.json`. Create the file with this structure if it does not exist. If
-the user already declares hooks inline in `config.toml`, add the equivalent
-matcher there. Preserve existing hooks and reuse an existing handler that
-already invokes the same executable with `hook claude-code`.
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "^Bash$",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "& 'C:/path/to/fastsh.exe' hook claude-code"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-Set `command` to the following PowerShell-generated string, and serialize
-it as JSON when writing `hooks.json`. This keeps paths containing spaces or
-apostrophes usable in a PowerShell-based Codex session.
-
-```powershell
-$hookExe = (Get-Item -LiteralPath "$fastshExe").FullName.Replace('\', '/').Replace("'", "''")
-$hookCommand = "& '$hookExe' hook claude-code"
-```
-
-Codex reports its standard shell tool as `Bash` to the hook on Windows.
-`claude-code` selects fastsh's compatible hook input and output format.
-Open a new interactive Codex CLI session and use `/hooks` to review and
-trust only this entry. If the agent cannot use the interactive CLI, have the
-user complete this review before running the hook check.
-
-## 3. Verify in fresh Codex sessions
+## 2. Verify in fresh Codex sessions
 
 Run each prompt below in a new session. The CLI command
 `codex -a never exec --ephemeral --json --sandbox read-only "<prompt>"`
@@ -104,13 +63,11 @@ answer.
 | --- | --- |
 | Use fastsh `run` to execute `echo fastsh-single-probe`. | The MCP call returns the marker. |
 | Use fastsh `run_batch` to execute `echo fastsh-batch-a` and `echo fastsh-batch-b` as separate commands. | One MCP call returns both markers. |
-| First attempt `echo fastsh-hook-probe` using the standard shell without `# allow-shell`. If blocked, run the same command with fastsh and report both outcomes. | `PreToolUse` denies the shell attempt, then fastsh returns the marker. |
 
-If the third check reaches the shell, inspect `/hooks` for the active hook, the
-matcher, and the executable path. Use a fresh Codex desktop chat after
-restarting the application if it was already running.
+Use a fresh Codex desktop chat after restarting the application if it was
+already running.
 
-## 4. Update an existing installation
+## 3. Update an existing installation
 
 Run the updater from the executable that Codex uses. Find its path with
 `codex mcp get fastsh` and set `$fastshExe` to that path. If `fastsh` on
@@ -137,7 +94,7 @@ your existing installation does not provide the `update` command, use the
 with a verified new executable.
 
 Restart running Codex clients so they launch the updated executable, then
-repeat the [MCP and hook checks](#3-verify-in-fresh-codex-sessions). The
+repeat the [MCP checks](#2-verify-in-fresh-codex-sessions). The
 in-place update keeps the executable path used by the existing configuration.
 
 [Upstream fastsh setup guide](https://github.com/QwinkleTee/fastsh/blob/main/docs/AGENT_SETUP.md) ·
