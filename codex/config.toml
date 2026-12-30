@@ -40,7 +40,7 @@ theme = "monokai-extended"
 fast_default_opt_out = true
 
 [agents]
-max_threads = 12
+max_threads = 20
 # max_depth = 3
 
 [windows]
